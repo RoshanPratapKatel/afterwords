@@ -2,14 +2,18 @@
 set -eu
 
 cd "$(dirname "$0")/.."
+instructions=$(cat prompts/postmortem.md)
 transcript=$(cat evals/checkout.txt)
 model=${AFTERWORDS_EVAL_MODEL:-auto}
 report=evals/checkout.actual.md
 draft=$(mktemp "${report}.XXXXXX")
 trap 'rm -f -- "$draft"' EXIT
 
-copilot --model "$model" --silent --prompt "Draft the human postmortem now from these completed interview notes. Return only the report in Markdown; do not write files.
+copilot --no-custom-instructions --model "$model" --silent --prompt "$instructions
 
+Draft the human postmortem now from the completed interview notes below. Return only the report in Markdown; do not write files.
+
+Completed interview notes:
 $transcript" > "$draft"
 
 if [[ ! -s "$draft" ]]; then
