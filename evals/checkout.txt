@@ -1,0 +1,6 @@
+Customers saw payment errors for about 25 minutes. An estimated 500
+payment attempts failed; the number of distinct customers is unknown.
+The release changed the payment timeout. Checkout recovered around the
+time of both the rollback and the payment provider's recovery. The team
+could not confirm what caused the failures or what restored service.
+I don't want a separate agent reference.
